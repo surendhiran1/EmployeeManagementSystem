@@ -90,24 +90,29 @@ const DashboardHome = () => {
   }
 
   return (
-    <div className="space-y-8" data-testid="dashboard-home">
-      <div>
+    <div className="space-y-8 animate-fadeIn" data-testid="dashboard-home">
+      <div className="animate-slideInLeft">
         <h2 className="text-3xl font-bold tracking-tight mb-2" style={{fontFamily: 'Manrope'}}>Dashboard Overview</h2>
         <p className="text-muted-foreground">Welcome back! Here's what's happening today.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {statCards.map((stat) => {
+        {statCards.map((stat, index) => {
           const Icon = stat.icon;
           return (
-            <Card key={stat.title} className="hover:shadow-md transition-shadow" data-testid={stat.testId}>
+            <Card 
+              key={stat.title} 
+              className="glass-card hover:shadow-lg hover:scale-105 transition-all duration-300 animate-slideUp" 
+              style={{animationDelay: `${index * 100}ms`}}
+              data-testid={stat.testId}
+            >
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-medium text-muted-foreground mb-1">{stat.title}</p>
                     <h3 className="text-2xl font-bold" style={{fontFamily: 'Manrope'}}>{stat.value}</h3>
                   </div>
-                  <div className={`p-3 rounded-xl ${stat.bgColor}`}>
+                  <div className={`p-3 rounded-xl ${stat.bgColor} transition-transform hover:rotate-12`}>
                     <Icon className={`w-6 h-6 ${stat.color}`} />
                   </div>
                 </div>
