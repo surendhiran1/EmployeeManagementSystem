@@ -152,7 +152,7 @@ const ReportsPage = () => {
 
           {/* Charts */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card>
+            <Card className="glass-card animate-slideUp" style={{animationDelay: '300ms'}}>
               <CardHeader>
                 <CardTitle>Payment Distribution</CardTitle>
               </CardHeader>
