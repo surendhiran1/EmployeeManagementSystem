@@ -73,8 +73,8 @@ const EmployeeDashboard = () => {
 
       {/* Content */}
       <main className="p-6 md:p-8 lg:p-10">
-        <div className="max-w-6xl mx-auto space-y-8">
-          <div>
+        <div className="max-w-6xl mx-auto space-y-8 animate-fadeIn">
+          <div className="animate-slideInLeft">
             <h2 className="text-3xl font-bold tracking-tight mb-2" style={{fontFamily: 'Manrope'}}>My Attendance</h2>
             <p className="text-muted-foreground">View your attendance records</p>
           </div>
@@ -85,7 +85,7 @@ const EmployeeDashboard = () => {
               <p className="text-muted-foreground">Loading...</p>
             </div>
           ) : (
-            <Card data-testid="attendance-card">
+            <Card data-testid="attendance-card" className="glass-card animate-slideUp">
               <CardHeader>
                 <CardTitle>Attendance Records</CardTitle>
               </CardHeader>
