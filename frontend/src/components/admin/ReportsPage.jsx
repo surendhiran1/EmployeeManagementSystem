@@ -224,7 +224,7 @@ const ReportsPage = () => {
                     onChange={(e) => setExportDates({ ...exportDates, end_date: e.target.value })}
                   />
                 </div>
-                <Button onClick={handleExport} disabled={exporting} data-testid="export-button">
+                <Button onClick={handleExport} disabled={exporting} data-testid="export-button" className="hover:scale-105 transition-transform">
                   <Download className="w-4 h-4 mr-2" />
                   {exporting ? 'Exporting...' : 'Export CSV'}
                 </Button>
