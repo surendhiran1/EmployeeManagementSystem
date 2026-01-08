@@ -104,6 +104,7 @@ const AdminDashboard = () => {
             <Route index element={<DashboardHome />} />
             <Route path="users/*" element={<UsersPage />} />
             <Route path="payments" element={<PaymentsPage />} />
+            <Route path="attendance" element={<AttendancePage />} />
             <Route path="reports" element={<ReportsPage />} />
           </Routes>
         </main>
