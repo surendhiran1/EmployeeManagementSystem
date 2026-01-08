@@ -599,6 +599,178 @@ async def export_reports(request: Request, authorization: Optional[str] = Header
         headers={"Content-Disposition": f"attachment; filename=payments_report_{datetime.now().strftime('%Y%m%d')}.csv"}
     )
 
+@api_router.get("/admin/attendance/export")
+async def export_attendance(request: Request, authorization: Optional[str] = Header(None), start_date: Optional[str] = None, end_date: Optional[str] = None, format: str = 'pdf'):
+    await require_admin(request, authorization)
+    
+    query = {}
+    if start_date and end_date:
+        query['date'] = {'$gte': start_date, '$lte': end_date}
+    
+    attendance_records = await db.attendance.find(query, {'_id': 0}).sort('date', -1).to_list(10000)
+    
+    # Get user details and payments
+    users = await db.users.find({}, {'_id': 0}).to_list(1000)
+    payments = await db.payments.find({}, {'_id': 0}).to_list(10000)
+    
+    user_map = {u['user_id']: u for u in users}
+    
+    # Prepare data
+    data = []
+    for record in attendance_records:
+        user = user_map.get(record['user_id'], {})
+        username = user.get('username', record['user_id'])
+        date = record['date']
+        att_type = record['attendance_type']
+        
+        # Check if it's a work day
+        is_work_day = att_type in ['fulltime', 'parttime']
+        status = 'PRESENT' if att_type in ['present', 'fulltime', 'parttime'] else 'ABSENT'
+        work_type = att_type.upper() if is_work_day else '-'
+        
+        # Calculate amount
+        amount = 0
+        if att_type == 'fulltime':
+            amount = user.get('fulltime_salary', 0)
+        elif att_type == 'parttime':
+            amount = user.get('parttime_salary', 0)
+        
+        # Check if paid
+        is_paid = any(p['user_id'] == record['user_id'] and p['payment_date'] == date and p['payment_status'] == 'success' for p in payments)
+        paid_status = 'PAID' if is_paid and is_work_day else ('PENDING' if is_work_day else '-')
+        
+        data.append({
+            'username': username,
+            'date': date,
+            'status': status,
+            'type': work_type,
+            'amount': f'₹{amount}' if is_work_day else '-',
+            'paid': paid_status
+        })
+    
+    if format == 'xlsx':
+        # Excel export
+        wb = Workbook()
+        ws = wb.active
+        ws.title = \"Attendance Report\"
+        
+        # Header
+        headers = ['Employee', 'Date', 'Status', 'Type', 'Amount', 'Paid']
+        ws.append(headers)
+        
+        # Style header
+        header_fill = PatternFill(start_color=\"0F172A\", end_color=\"0F172A\", fill_type=\"solid\")
+        header_font = Font(color=\"FFFFFF\", bold=True)
+        for cell in ws[1]:
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = Alignment(horizontal='center')
+        
+        # Add data
+        for row in data:
+            ws.append([row['username'], row['date'], row['status'], row['type'], row['amount'], row['paid']])
+        
+        # Auto-adjust column width
+        for column in ws.columns:
+            max_length = 0
+            column = [cell for cell in column]
+            for cell in column:
+                try:
+                    if len(str(cell.value)) > max_length:
+                        max_length = len(cell.value)
+                except:
+                    pass
+            adjusted_width = (max_length + 2)
+            ws.column_dimensions[column[0].column_letter].width = adjusted_width
+        
+        output = io.BytesIO()
+        wb.save(output)
+        output.seek(0)
+        
+        return StreamingResponse(
+            io.BytesIO(output.getvalue()),
+            media_type=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\",
+            headers={\"Content-Disposition\": f\"attachment; filename=attendance_report_{datetime.now().strftime('%Y%m%d')}.xlsx\"}
+        )
+    
+    elif format == 'docx':
+        # Word export
+        doc = Document()
+        doc.add_heading('Attendance Report', 0)
+        
+        if start_date and end_date:
+            doc.add_paragraph(f'Period: {start_date} to {end_date}')
+        
+        # Add table
+        table = doc.add_table(rows=1, cols=6)
+        table.style = 'Light Grid Accent 1'
+        
+        # Header row
+        hdr_cells = table.rows[0].cells
+        hdr_cells[0].text = 'Employee'
+        hdr_cells[1].text = 'Date'
+        hdr_cells[2].text = 'Status'
+        hdr_cells[3].text = 'Type'
+        hdr_cells[4].text = 'Amount'
+        hdr_cells[5].text = 'Paid'
+        
+        # Add data rows
+        for row_data in data:
+            row_cells = table.add_row().cells
+            row_cells[0].text = row_data['username']
+            row_cells[1].text = row_data['date']
+            row_cells[2].text = row_data['status']
+            row_cells[3].text = row_data['type']
+            row_cells[4].text = row_data['amount']
+            row_cells[5].text = row_data['paid']
+        
+        output = io.BytesIO()
+        doc.save(output)
+        output.seek(0)
+        
+        return StreamingResponse(
+            io.BytesIO(output.getvalue()),
+            media_type=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",
+            headers={\"Content-Disposition\": f\"attachment; filename=attendance_report_{datetime.now().strftime('%Y%m%d')}.docx\"}
+        )
+    
+    else:  # PDF export
+        output = io.BytesIO()
+        doc = SimpleDocTemplate(output, pagesize=A4)
+        elements = []
+        
+        # Styles
+        styles = getSampleStyleSheet()
+        title_style = ParagraphStyle(\n            'CustomTitle',\n            parent=styles['Heading1'],\n            fontSize=24,\n            textColor=colors.HexColor('#0F172A'),\n            spaceAfter=30,\n            alignment=1\n        )
+        
+        # Title
+        title = Paragraph(\"Attendance Report\", title_style)
+        elements.append(title)
+        
+        if start_date and end_date:
+            period = Paragraph(f\"Period: {start_date} to {end_date}\", styles['Normal'])
+            elements.append(period)
+            elements.append(Spacer(1, 0.3*inch))
+        
+        # Table data
+        table_data = [['Employee', 'Date', 'Status', 'Type', 'Amount', 'Paid']]
+        for row in data:
+            table_data.append([row['username'], row['date'], row['status'], row['type'], row['amount'], row['paid']])
+        
+        # Create table
+        t = Table(table_data, colWidths=[1.5*inch, 1.2*inch, 1*inch, 1*inch, 1*inch, 1*inch])
+        t.setStyle(TableStyle([\n            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#0F172A')),\n            ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),\n            ('ALIGN', (0, 0), (-1, -1), 'CENTER'),\n            ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),\n            ('FONTSIZE', (0, 0), (-1, 0), 12),\n            ('BOTTOMPADDING', (0, 0), (-1, 0), 12),\n            ('BACKGROUND', (0, 1), (-1, -1), colors.beige),\n            ('GRID', (0, 0), (-1, -1), 1, colors.black),\n            ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),\n            ('FONTSIZE', (0, 1), (-1, -1), 10),\n            ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.lightgrey])\n        ]))
+        
+        elements.append(t)
+        doc.build(elements)
+        output.seek(0)
+        
+        return StreamingResponse(
+            io.BytesIO(output.getvalue()),
+            media_type=\"application/pdf\",
+            headers={\"Content-Disposition\": f\"attachment; filename=attendance_report_{datetime.now().strftime('%Y%m%d')}.pdf\"}
+        )
+
 # ==================== ROOT ROUTE ====================
 
 @api_router.get("/")
