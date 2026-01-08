@@ -3,11 +3,13 @@ import { Routes, Route, useNavigate } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
-import { Search, Plus, Eye } from 'lucide-react';
+import { Search, Plus, Eye, Pencil, Trash2 } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import CreateUserModal from './CreateUserModal';
+import EditUserModal from './EditUserModal';
 import UserDetailPage from './UserDetailPage';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '../ui/alert-dialog';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -18,6 +20,9 @@ const UsersList = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [editingUser, setEditingUser] = useState(null);
+  const [deletingUser, setDeletingUser] = useState(null);
 
   useEffect(() => {
     fetchUsers();
@@ -57,9 +62,36 @@ const UsersList = () => {
     fetchUsers();
   };
 
+  const handleEditUser = (user) => {
+    setEditingUser(user);
+    setShowEditModal(true);
+  };
+
+  const handleUserUpdated = () => {
+    setShowEditModal(false);
+    setEditingUser(null);
+    fetchUsers();
+  };
+
+  const handleDeleteUser = async () => {
+    if (!deletingUser) return;
+
+    try {
+      await axios.delete(`${BACKEND_URL}/api/admin/users/${deletingUser.user_id}`, {
+        withCredentials: true,
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+      });
+      toast.success('User deleted successfully');
+      setDeletingUser(null);
+      fetchUsers();
+    } catch (error) {
+      toast.error('Failed to delete user');
+    }
+  };
+
   if (loading) {
     return (
-      <div className="text-center py-12">
+      <div className="text-center py-12 animate-fadeIn">
         <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
         <p className="text-muted-foreground">Loading users...</p>
       </div>
@@ -67,19 +99,19 @@ const UsersList = () => {
   }
 
   return (
-    <div className="space-y-6" data-testid="users-list-page">
+    <div className="space-y-6 animate-fadeIn" data-testid="users-list-page">
       <div className="flex items-center justify-between">
-        <div>
+        <div className="animate-slideInLeft">
           <h2 className="text-3xl font-bold tracking-tight" style={{fontFamily: 'Manrope'}}>Users Management</h2>
           <p className="text-muted-foreground mt-1">Manage employee accounts and settings</p>
         </div>
-        <Button onClick={() => setShowCreateModal(true)} data-testid="create-user-button">
+        <Button onClick={() => setShowCreateModal(true)} data-testid="create-user-button" className="animate-slideInRight hover:scale-105 transition-transform">
           <Plus className="w-4 h-4 mr-2" />
           Create User
         </Button>
       </div>
 
-      <Card>
+      <Card className="glass-card animate-slideUp">
         <CardHeader>
           <div className="flex items-center gap-4">
             <div className="relative flex-1">
@@ -113,13 +145,18 @@ const UsersList = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredUsers.map((user) => (
-                    <tr key={user.user_id} className="border-b border-border/50 hover:bg-muted/50 transition-colors" data-testid={`user-row-${user.user_id}`}>
+                  {filteredUsers.map((user, index) => (
+                    <tr 
+                      key={user.user_id} 
+                      className="border-b border-border/50 hover:bg-muted/50 transition-all duration-200 animate-fadeIn" 
+                      style={{animationDelay: `${index * 50}ms`}}
+                      data-testid={`user-row-${user.user_id}`}
+                    >
                       <td className="py-3 px-4 font-medium">{user.username}</td>
                       <td className="py-3 px-4 text-muted-foreground">{user.email}</td>
                       <td className="py-3 px-4 text-muted-foreground">{user.phone}</td>
                       <td className="py-3 px-4">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium transition-all hover:scale-105 ${
                           user.role === 'ADMIN' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'
                         }`}>
                           {user.role}
@@ -132,15 +169,35 @@ const UsersList = () => {
                         </div>
                       </td>
                       <td className="py-3 px-4">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          data-testid={`view-user-${user.user_id}`}
-                          onClick={() => navigate(`/admin/users/${user.user_id}`)}
-                        >
-                          <Eye className="w-4 h-4 mr-1" />
-                          View
-                        </Button>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            data-testid={`view-user-${user.user_id}`}
+                            onClick={() => navigate(`/admin/users/${user.user_id}`)}
+                            className="hover:bg-blue-50 hover:text-blue-700 transition-colors"
+                          >
+                            <Eye className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            data-testid={`edit-user-${user.user_id}`}
+                            onClick={() => handleEditUser(user)}
+                            className="hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            data-testid={`delete-user-${user.user_id}`}
+                            onClick={() => setDeletingUser(user)}
+                            className="hover:bg-red-50 hover:text-red-700 transition-colors"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -156,6 +213,36 @@ const UsersList = () => {
           onClose={() => setShowCreateModal(false)}
           onSuccess={handleUserCreated}
         />
+      )}
+
+      {showEditModal && editingUser && (
+        <EditUserModal
+          user={editingUser}
+          onClose={() => {
+            setShowEditModal(false);
+            setEditingUser(null);
+          }}
+          onSuccess={handleUserUpdated}
+        />
+      )}
+
+      {deletingUser && (
+        <AlertDialog open={true} onOpenChange={() => setDeletingUser(null)}>
+          <AlertDialogContent className="glass-modal">
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will permanently delete user <strong>{deletingUser.username}</strong> and all associated data. This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={handleDeleteUser} className="bg-red-600 hover:bg-red-700">
+                Delete User
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       )}
     </div>
   );
