@@ -41,7 +41,7 @@ const CreateUserModal = ({ onClose, onSuccess }) => {
 
   return (
     <Dialog open={true} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl" data-testid="create-user-modal">
+      <DialogContent className="max-w-2xl glass-modal animate-scaleIn" data-testid="create-user-modal">
         <DialogHeader>
           <DialogTitle>Create New User</DialogTitle>
         </DialogHeader>
