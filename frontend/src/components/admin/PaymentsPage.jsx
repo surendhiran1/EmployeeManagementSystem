@@ -165,7 +165,7 @@ const PaymentsPage = () => {
       {/* Payment Modal */}
       {showPaymentModal && (
         <Dialog open={true} onOpenChange={setShowPaymentModal}>
-          <DialogContent data-testid="payment-modal">
+          <DialogContent data-testid="payment-modal" className="glass-modal animate-scaleIn">
             <DialogHeader>
               <DialogTitle>Make Payment</DialogTitle>
             </DialogHeader>
