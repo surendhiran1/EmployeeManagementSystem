@@ -652,15 +652,15 @@ async def export_attendance(request: Request, authorization: Optional[str] = Hea
         # Excel export
         wb = Workbook()
         ws = wb.active
-        ws.title = \"Attendance Report\"
+        ws.title = "Attendance Report"
         
         # Header
         headers = ['Employee', 'Date', 'Status', 'Type', 'Amount', 'Paid']
         ws.append(headers)
         
         # Style header
-        header_fill = PatternFill(start_color=\"0F172A\", end_color=\"0F172A\", fill_type=\"solid\")
-        header_font = Font(color=\"FFFFFF\", bold=True)
+        header_fill = PatternFill(start_color="0F172A", end_color="0F172A", fill_type="solid")
+        header_font = Font(color="FFFFFF", bold=True)
         for cell in ws[1]:
             cell.fill = header_fill
             cell.font = header_font
@@ -689,8 +689,8 @@ async def export_attendance(request: Request, authorization: Optional[str] = Hea
         
         return StreamingResponse(
             io.BytesIO(output.getvalue()),
-            media_type=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\",
-            headers={\"Content-Disposition\": f\"attachment; filename=attendance_report_{datetime.now().strftime('%Y%m%d')}.xlsx\"}
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            headers={"Content-Disposition": f"attachment; filename=attendance_report_{datetime.now().strftime('%Y%m%d')}.xlsx"}
         )
     
     elif format == 'docx':
@@ -730,8 +730,8 @@ async def export_attendance(request: Request, authorization: Optional[str] = Hea
         
         return StreamingResponse(
             io.BytesIO(output.getvalue()),
-            media_type=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",
-            headers={\"Content-Disposition\": f\"attachment; filename=attendance_report_{datetime.now().strftime('%Y%m%d')}.docx\"}
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={"Content-Disposition": f"attachment; filename=attendance_report_{datetime.now().strftime('%Y%m%d')}.docx"}
         )
     
     else:  # PDF export
@@ -741,14 +741,21 @@ async def export_attendance(request: Request, authorization: Optional[str] = Hea
         
         # Styles
         styles = getSampleStyleSheet()
-        title_style = ParagraphStyle(\n            'CustomTitle',\n            parent=styles['Heading1'],\n            fontSize=24,\n            textColor=colors.HexColor('#0F172A'),\n            spaceAfter=30,\n            alignment=1\n        )
+        title_style = ParagraphStyle(
+            'CustomTitle',
+            parent=styles['Heading1'],
+            fontSize=24,
+            textColor=colors.HexColor('#0F172A'),
+            spaceAfter=30,
+            alignment=1
+        )
         
         # Title
-        title = Paragraph(\"Attendance Report\", title_style)
+        title = Paragraph("Attendance Report", title_style)
         elements.append(title)
         
         if start_date and end_date:
-            period = Paragraph(f\"Period: {start_date} to {end_date}\", styles['Normal'])
+            period = Paragraph(f"Period: {start_date} to {end_date}", styles['Normal'])
             elements.append(period)
             elements.append(Spacer(1, 0.3*inch))
         
@@ -759,7 +766,19 @@ async def export_attendance(request: Request, authorization: Optional[str] = Hea
         
         # Create table
         t = Table(table_data, colWidths=[1.5*inch, 1.2*inch, 1*inch, 1*inch, 1*inch, 1*inch])
-        t.setStyle(TableStyle([\n            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#0F172A')),\n            ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),\n            ('ALIGN', (0, 0), (-1, -1), 'CENTER'),\n            ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),\n            ('FONTSIZE', (0, 0), (-1, 0), 12),\n            ('BOTTOMPADDING', (0, 0), (-1, 0), 12),\n            ('BACKGROUND', (0, 1), (-1, -1), colors.beige),\n            ('GRID', (0, 0), (-1, -1), 1, colors.black),\n            ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),\n            ('FONTSIZE', (0, 1), (-1, -1), 10),\n            ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.lightgrey])\n        ]))
+        t.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#0F172A')),
+            ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+            ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+            ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+            ('FONTSIZE', (0, 0), (-1, 0), 12),
+            ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
+            ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
+            ('GRID', (0, 0), (-1, -1), 1, colors.black),
+            ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
+            ('FONTSIZE', (0, 1), (-1, -1), 10),
+            ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.lightgrey])
+        ]))
         
         elements.append(t)
         doc.build(elements)
@@ -767,8 +786,8 @@ async def export_attendance(request: Request, authorization: Optional[str] = Hea
         
         return StreamingResponse(
             io.BytesIO(output.getvalue()),
-            media_type=\"application/pdf\",
-            headers={\"Content-Disposition\": f\"attachment; filename=attendance_report_{datetime.now().strftime('%Y%m%d')}.pdf\"}
+            media_type="application/pdf",
+            headers={"Content-Disposition": f"attachment; filename=attendance_report_{datetime.now().strftime('%Y%m%d')}.pdf"}
         )
 
 # ==================== ROOT ROUTE ====================
