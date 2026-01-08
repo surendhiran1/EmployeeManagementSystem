@@ -109,7 +109,7 @@ const Login = () => {
             <Button
               type="submit"
               data-testid="login-submit-button"
-              className="w-full h-11"
+              className="w-full h-11 hover:scale-105 transition-transform"
               disabled={loading}
             >
               {loading ? 'Signing in...' : (
