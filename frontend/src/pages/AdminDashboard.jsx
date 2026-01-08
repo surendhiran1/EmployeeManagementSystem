@@ -67,7 +67,7 @@ const AdminDashboard = () => {
 
       <div className="flex">
         {/* Sidebar */}
-        <aside className={`fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-card border-r border-border z-30 transition-transform duration-200 md:translate-x-0 ${
+        <aside className={`fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 glass-card border-r border-border z-30 transition-transform duration-200 md:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`} data-testid="admin-sidebar">
           <nav className="p-4 space-y-2">
