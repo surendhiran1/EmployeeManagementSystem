@@ -91,8 +91,8 @@ const ReportsPage = () => {
   ] : [];
 
   return (
-    <div className="space-y-6" data-testid="reports-page">
-      <div>
+    <div className="space-y-6 animate-fadeIn" data-testid="reports-page">
+      <div className="animate-slideInLeft">
         <h2 className="text-3xl font-bold tracking-tight" style={{fontFamily: 'Manrope'}}>Reports & Analytics</h2>
         <p className="text-muted-foreground mt-1">View payment summaries and export reports</p>
       </div>
@@ -101,7 +101,7 @@ const ReportsPage = () => {
         <>
           {/* Summary Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="hover:shadow-md transition-shadow" data-testid="report-total-paid">
+            <Card className="glass-card hover:shadow-lg hover:scale-105 transition-all duration-300 animate-slideUp" data-testid="report-total-paid">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
