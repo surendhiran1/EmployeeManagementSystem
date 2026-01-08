@@ -106,19 +106,19 @@ const PaymentsPage = () => {
   }
 
   return (
-    <div className="space-y-6" data-testid="payments-page">
+    <div className="space-y-6 animate-fadeIn" data-testid="payments-page">
       <div className="flex items-center justify-between">
-        <div>
+        <div className="animate-slideInLeft">
           <h2 className="text-3xl font-bold tracking-tight" style={{fontFamily: 'Manrope'}}>Payments</h2>
           <p className="text-muted-foreground mt-1">Process and track employee payments</p>
         </div>
-        <Button onClick={() => setShowPaymentModal(true)} data-testid="make-payment-button">
+        <Button onClick={() => setShowPaymentModal(true)} data-testid="make-payment-button" className="animate-slideInRight hover:scale-105 transition-transform">
           <DollarSign className="w-4 h-4 mr-2" />
           Make Payment
         </Button>
       </div>
 
-      <Card>
+      <Card className="glass-card animate-slideUp">
         <CardHeader>
           <CardTitle>Payment History</CardTitle>
         </CardHeader>
