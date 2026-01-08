@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '../components/ui/button';
-import { Users, DollarSign, FileText, CalendarCheck, LogOut, Menu, X } from 'lucide-react';
+import { Users, DollarSign, FileText, CalendarCheck, LogOut, Menu, X, ClipboardCheck } from 'lucide-react';
 import UsersPage from '../components/admin/UsersPage';
 import PaymentsPage from '../components/admin/PaymentsPage';
 import ReportsPage from '../components/admin/ReportsPage';
+import AttendancePage from '../components/admin/AttendancePage';
 import DashboardHome from '../components/admin/DashboardHome';
 import axios from 'axios';
 import { toast } from 'sonner';
