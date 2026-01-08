@@ -42,9 +42,9 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background" data-testid="admin-dashboard">
+    <div className="min-h-screen bg-background animate-fadeIn" data-testid="admin-dashboard">
       {/* Header */}
-      <header className="sticky top-0 z-20 w-full bg-background/80 backdrop-blur-md border-b border-border/50">
+      <header className="sticky top-0 z-20 w-full glass-card border-b border-border/50">
         <div className="flex items-center justify-between h-16 px-4 md:px-6">
           <div className="flex items-center gap-4">
             <Button
