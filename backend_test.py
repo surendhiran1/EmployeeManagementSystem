@@ -307,7 +307,7 @@ class EmployeeManagementAPITester:
             return False
             
         # Use the same timestamp from employee creation
-        timestamp = self.test_employee_id.split('_')[-1][:6] if hasattr(self, 'employee_timestamp') else datetime.now().strftime('%H%M%S')
+        timestamp = self.employee_timestamp if hasattr(self, 'employee_timestamp') else datetime.now().strftime('%H%M%S')
         login_data = {
             "username": f"employee_{timestamp}",
             "password": "EmpPass123!",
