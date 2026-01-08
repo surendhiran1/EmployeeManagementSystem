@@ -125,6 +125,7 @@ class EmployeeManagementAPITester:
             return False
             
         timestamp = datetime.now().strftime('%H%M%S')
+        self.employee_timestamp = timestamp  # Store for later use
         employee_data = {
             "username": f"employee_{timestamp}",
             "email": f"employee_{timestamp}@test.com",
