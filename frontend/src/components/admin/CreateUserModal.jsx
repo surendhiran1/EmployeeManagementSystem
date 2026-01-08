@@ -124,7 +124,7 @@ const CreateUserModal = ({ onClose, onSuccess }) => {
             <Button type="button" variant="outline" onClick={onClose} data-testid="modal-cancel-button">
               Cancel
             </Button>
-            <Button type="submit" disabled={loading} data-testid="modal-submit-button">
+            <Button type="submit" disabled={loading} data-testid="modal-submit-button" className="hover:scale-105 transition-transform">
               {loading ? 'Creating...' : 'Create User'}
             </Button>
           </div>
