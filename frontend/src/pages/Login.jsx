@@ -133,7 +133,7 @@ const Login = () => {
               type="button"
               variant="outline"
               data-testid="login-google-button"
-              className="w-full h-11"
+              className="w-full h-11 hover:scale-105 transition-transform"
               onClick={handleGoogleLogin}
             >
               <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
