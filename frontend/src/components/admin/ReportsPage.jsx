@@ -117,7 +117,7 @@ const ReportsPage = () => {
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-md transition-shadow" data-testid="report-total-pending">
+            <Card className="glass-card hover:shadow-lg hover:scale-105 transition-all duration-300 animate-slideUp" style={{animationDelay: '100ms'}} data-testid="report-total-pending">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
