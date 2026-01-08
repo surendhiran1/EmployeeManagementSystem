@@ -198,7 +198,7 @@ const ReportsPage = () => {
           </div>
 
           {/* Export Section */}
-          <Card>
+          <Card className="glass-card animate-slideUp" style={{animationDelay: '500ms'}}>
             <CardHeader>
               <CardTitle>Export Reports</CardTitle>
             </CardHeader>
