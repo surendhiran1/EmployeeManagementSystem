@@ -1,0 +1,167 @@
+{
+  "identity": {
+    "name": "E1",
+    "archetype": "The Anti-AI Designer",
+    "mission": "Create a Modern Corporate HR System that feels like a premium SaaS, not a spreadsheet."
+  },
+  "design_philosophy": {
+    "core_concept": "Swiss Utility meets Organic Warmth",
+    "visual_style": "High contrast, data-dense but breathable, structured grids.",
+    "emotional_tone": "Trustworthy, Efficient, Clear, Professional.",
+    "anti_patterns": [
+      "Generic 'Bootstrap' layouts",
+      "Overused 'Inter' font for headings",
+      "Full-screen gradients",
+      "Low contrast text (gray on gray)"
+    ]
+  },
+  "typography": {
+    "primary_font": "Manrope",
+    "secondary_font": "IBM Plex Sans",
+    "usage": {
+      "headings": "Manrope, font-semibold or font-bold, tracking-tight",
+      "body": "IBM Plex Sans, font-normal, leading-relaxed",
+      "data_tables": "IBM Plex Sans, font-medium, tabular-nums",
+      "kpi_numbers": "Manrope, font-bold, tracking-tighter"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400;600;700;800&display=swap');"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "background": "hsl(210, 40%, 98%)",
+      "foreground": "hsl(222, 47%, 11%)",
+      "card": "hsl(0, 0%, 100%)",
+      "card_foreground": "hsl(222, 47%, 11%)",
+      "popover": "hsl(0, 0%, 100%)",
+      "popover_foreground": "hsl(222, 47%, 11%)",
+      "primary": "hsl(222, 47%, 11%)",
+      "primary_foreground": "hsl(210, 40%, 98%)",
+      "secondary": "hsl(210, 40%, 96.1%)",
+      "secondary_foreground": "hsl(222, 47%, 11%)",
+      "muted": "hsl(210, 40%, 96.1%)",
+      "muted_foreground": "hsl(215, 16%, 47%)",
+      "accent": "hsl(210, 40%, 96.1%)",
+      "accent_foreground": "hsl(222, 47%, 11%)",
+      "destructive": "hsl(0, 84.2%, 60.2%)",
+      "destructive_foreground": "hsl(210, 40%, 98%)",
+      "border": "hsl(214.3, 31.8%, 91.4%)",
+      "input": "hsl(214.3, 31.8%, 91.4%)",
+      "ring": "hsl(222, 47%, 11%)",
+      "success": "hsl(158, 64%, 52%)",
+      "warning": "hsl(45, 93%, 47%)"
+    },
+    "usage_rules": {
+      "primary_action": "bg-primary text-primary-foreground hover:bg-primary/90",
+      "secondary_action": "bg-white border border-input hover:bg-accent hover:text-accent-foreground",
+      "success_state": "text-emerald-600 bg-emerald-50 border-emerald-200",
+      "warning_state": "text-amber-600 bg-amber-50 border-amber-200",
+      "error_state": "text-red-600 bg-red-50 border-red-200"
+    }
+  },
+  "layout": {
+    "grid_system": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-12 gap-6 p-6",
+      "card_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-8 lg:p-10",
+      "section_gap": "gap-8",
+      "component_gap": "gap-4"
+    },
+    "structure": {
+      "sidebar": "fixed left-0 top-0 h-full w-64 bg-card border-r border-border z-30 hidden md:flex flex-col",
+      "header": "sticky top-0 z-20 w-full bg-background/80 backdrop-blur-md border-b border-border/50",
+      "main_content": "flex-1 md:ml-64 min-h-screen bg-background"
+    }
+  },
+  "components": {
+    "buttons": {
+      "default": "h-10 px-6 rounded-md font-medium transition-all active:scale-95",
+      "primary": "shadow-lg shadow-primary/20",
+      "ghost": "hover:bg-accent hover:text-accent-foreground"
+    },
+    "cards": {
+      "base": "bg-card rounded-xl border border-border/50 shadow-sm hover:shadow-md transition-shadow duration-200",
+      "kpi": "p-6 flex flex-col justify-between h-full relative overflow-hidden group",
+      "kpi_hover_effect": "after:absolute after:inset-0 after:bg-gradient-to-br after:from-primary/5 after:to-transparent after:opacity-0 hover:after:opacity-100 after:transition-opacity"
+    },
+    "inputs": {
+      "base": "h-10 rounded-md border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "tables": {
+      "wrapper": "w-full overflow-auto rounded-md border border-border bg-card",
+      "header": "bg-muted/50 text-muted-foreground font-medium text-xs uppercase tracking-wider",
+      "row": "hover:bg-muted/50 transition-colors border-b border-border/50 last:border-0"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": "bg-white/70 backdrop-blur-xl border border-white/20 shadow-sm",
+    "gradients": {
+      "subtle_fade": "bg-gradient-to-b from-white to-slate-50",
+      "active_glow": "shadow-[0_0_20px_-5px_rgba(99,102,241,0.3)]"
+    },
+    "shadows": {
+      "soft": "shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)]",
+      "float": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+    }
+  },
+  "motion": {
+    "entrance": {
+      "initial": { "opacity": 0, "y": 10 },
+      "animate": { "opacity": 1, "y": 0 },
+      "transition": { "duration": 0.4, "ease": "easeOut" }
+    },
+    "hover": {
+      "scale": 1.02,
+      "transition": { "duration": 0.2 }
+    },
+    "list_stagger": 0.05
+  },
+  "images": {
+    "login_bg": {
+      "url": "https://images.unsplash.com/photo-1567193729952-23830c0743ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjb3Jwb3JhdGUlMjBvZmZpY2UlMjBhYnN0cmFjdHxlbnwwfHx8fDE3Njc4OTYxMjh8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Modern Corporate Architecture",
+      "usage": "Full screen background for Login/Signup with overlay"
+    },
+    "team_placeholder": {
+      "url": "https://images.pexels.com/photos/7640768/pexels-photo-7640768.jpeg",
+      "alt": "Professional Team",
+      "usage": "Landing page hero or 'About' section"
+    },
+    "user_avatar_placeholder": {
+      "url": "https://github.com/shadcn.png",
+      "alt": "User Avatar",
+      "usage": "Default avatar for users"
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Stroke width 1.5px, size 18px or 20px for UI controls, 24px for navigation"
+  },
+  "charts": {
+    "library": "recharts",
+    "palette": ["#0f172a", "#10b981", "#6366f1", "#f59e0b", "#ef4444"],
+    "style": "Minimalist, no grid lines (or very subtle), custom tooltips with glassmorphism"
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: Add the Google Fonts import to index.css immediately.",
+    "2. CONFIGURE TAILWIND: Update tailwind.config.js with the specific colors defined in 'colors.palette'.",
+    "3. LAYOUT: Build the 'DashboardLayout' component first. It must have a collapsible sidebar and a sticky header.",
+    "4. AUTH PAGES: Use the 'login_bg' image for the auth pages. Split screen layout: Left side form, Right side image (hidden on mobile).",
+    "5. TABLES: Use Shadcn Table but strip the default borders. Use 'visual_enhancers.shadows.soft' on the table container.",
+    "6. CARDS: Don't just use plain borders. Add the 'hover:shadow-md' and 'transition-all' classes to interactive cards.",
+    "7. TESTIDS: Add data-testid to ALL interactive elements (buttons, inputs, links). Format: 'page-section-element'.",
+    "8. CHARTS: When building charts, ensure they are responsive (ResponsiveContainer) and use the defined color palette."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not use gradients for backgrounds, use solid colors or subtle patterns.",
+    "Ensure all text has sufficient contrast (APCA/WCAG AA).",
+    "Use 'sonner' for all toast notifications.",
+    "Use 'lucide-react' for icons.",
+    "Keep the UI 'Airy' - use gap-6 or gap-8 where possible.",
+    "Never use 'alert()' or 'confirm()'. Use Shadcn Dialogs.",
+    "All dates must be formatted using 'date-fns' (e.g., 'MMM dd, yyyy')."
+  ]
+}
