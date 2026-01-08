@@ -21,6 +21,7 @@ const AdminDashboard = () => {
     { path: '/admin', label: 'Dashboard', icon: CalendarCheck, exact: true },
     { path: '/admin/users', label: 'Users', icon: Users },
     { path: '/admin/payments', label: 'Payments', icon: DollarSign },
+    { path: '/admin/attendance', label: 'Attendance', icon: ClipboardCheck },
     { path: '/admin/reports', label: 'Reports', icon: FileText }
   ];
 
