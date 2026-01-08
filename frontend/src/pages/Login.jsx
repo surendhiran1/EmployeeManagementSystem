@@ -156,7 +156,7 @@ const Login = () => {
       </div>
 
       {/* Right Side - Image */}
-      <div className="hidden lg:block relative overflow-hidden">
+      <div className="hidden lg:block relative overflow-hidden animate-slideInRight">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/90 to-primary" />
         <img
           src="https://images.unsplash.com/photo-1567193729952-23830c0743ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjb3Jwb3JhdGUlMjBvZmZpY2UlMjBhYnN0cmFjdHxlbnwwfHx8fDE3Njc4OTYxMjh8MA&ixlib=rb-4.1.0&q=85"
@@ -164,7 +164,7 @@ const Login = () => {
           className="w-full h-full object-cover mix-blend-overlay opacity-20"
         />
         <div className="absolute inset-0 flex items-center justify-center p-12 text-white">
-          <div className="max-w-lg space-y-6">
+          <div className="max-w-lg space-y-6 animate-slideUp" style={{animationDelay: '200ms'}}>
             <h2 className="text-5xl font-bold leading-tight" style={{fontFamily: 'Manrope'}}>Manage Your Team Efficiently</h2>
             <p className="text-xl text-white/90">Track attendance, process payments, and generate reports - all in one place.</p>
           </div>
