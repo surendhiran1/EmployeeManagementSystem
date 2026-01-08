@@ -179,7 +179,7 @@ const ReportsPage = () => {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="glass-card animate-slideUp" style={{animationDelay: '400ms'}}>
               <CardHeader>
                 <CardTitle>Payment Overview</CardTitle>
               </CardHeader>
