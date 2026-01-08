@@ -59,12 +59,12 @@ const Signup = () => {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2" data-testid="signup-page">
+    <div className="min-h-screen grid lg:grid-cols-2 animate-fadeIn" data-testid="signup-page">
       {/* Left Side - Form */}
       <div className="flex items-center justify-center p-8 bg-background">
-        <div className="w-full max-w-md space-y-8">
+        <div className="w-full max-w-md space-y-8 animate-slideUp">
           <div className="text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary mb-4 animate-scaleIn">
               <Users className="w-8 h-8 text-primary-foreground" />
             </div>
             <h1 className="text-4xl font-bold tracking-tight" style={{fontFamily: 'Manrope'}}>Create Account</h1>
